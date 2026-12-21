@@ -1,0 +1,29 @@
+# Optional: run the model inside Compose when host Ollama is unavailable.
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  prepare-model:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["ollama show qwen2.5:3b >/dev/null 2>&1 || ollama pull qwen2.5:3b"]
+    restart: "no"
+  app:
+    depends_on:
+      prepare-model:
+        condition: service_completed_successfully
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+volumes:
+  models:

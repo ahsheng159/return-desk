@@ -1,0 +1,12 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.chroma/
+*.sqlite*
+*.db
+runtime/
+.streamlit/secrets.toml
+.pytest_cache/

@@ -1,0 +1,67 @@
+{
+  "checked_utc": "2026-12-21T08:59:15+00:00",
+  "environment": "Windows host Python / isolated test DB, separate Docker HTTP health check",
+  "python": "3.13.5",
+  "docker_http": {
+    "port": 8502,
+    "status": 200,
+    "body": "ok"
+  },
+  "tests_passed": [
+    "test_expired_and_in_transit",
+    "test_no_evidence",
+    "test_no_id_and_multiple_ids",
+    "test_policy_only",
+    "test_privacy",
+    "test_reject_unrequested_order_and_writes",
+    "test_return",
+    "test_denied_is_not_marked_successful",
+    "test_evaluation_evidence",
+    "test_extra_order_buttons_and_return_form",
+    "test_presentation_rounds_keep_normal_tickets_separate",
+    "test_boundaries_and_exclusions",
+    "test_cancel_invalidates_token",
+    "test_duplicate_confirm_and_restart",
+    "test_replace_draft",
+    "test_requires_confirmation_and_same_session",
+    "test_revalidate_and_expire",
+    "test_cases",
+    "test_privacy",
+    "test_synonyms",
+    "test_unknown"
+  ],
+  "test_count": 21,
+  "compose_config": "Compose 5.8.1 設定通過。預計網址 http://127.0.0.1:8502",
+  "ci_simulation": {
+    "planner": "test double",
+    "mcp": true,
+    "chroma": [
+      9,
+      10
+    ],
+    "streamlit": true,
+    "ticket_counts": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "history": true
+  },
+  "live": {
+    "planner": "qwen2.5:3b",
+    "mcp": true,
+    "chroma": [
+      9,
+      10
+    ],
+    "streamlit": true,
+    "ticket_counts": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "history": true
+  }
+}

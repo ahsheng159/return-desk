@@ -1,0 +1,113 @@
+{
+  "backend": "chroma",
+  "version": "before",
+  "method": "extractive FAQ, top-1 source + all required phrases",
+  "data_sha256": {
+    "policies.json": "154a1fa9e2d0af5d72b9cab5d65eabcb6e76c543f8cf892dc7baa96b3439285a",
+    "cases.json": "8a377354e7e7af9a111857b744bd086329b500b80765162d41517ac077360417"
+  },
+  "correct": 9,
+  "total": 10,
+  "accuracy": 0.9,
+  "rows": [
+    {
+      "id": "Q01",
+      "question": "一般商品簽收後幾天內能申請退貨？",
+      "expected_source": "RET-01",
+      "answer": "一般商品可在簽收後 14 天內提出退貨申請，簽收日算第 1 天，仍須符合商品狀態規定。",
+      "source": "RET-01",
+      "query": "一般商品簽收後幾天內能申請退貨？",
+      "score": 0.4857,
+      "pass": true
+    },
+    {
+      "id": "Q02",
+      "question": "一般商品退貨時，配件或包裝不完整怎麼辦？",
+      "expected_source": "RET-02",
+      "answer": "一般商品退貨須未使用，且配件與包裝完整。若已使用或缺件，請轉人工審核。",
+      "source": "RET-02",
+      "query": "一般商品退貨時，配件或包裝不完整怎麼辦？",
+      "score": 0.5207,
+      "pass": true
+    },
+    {
+      "id": "Q03",
+      "question": "收到瑕疵商品需要準備什麼？",
+      "expected_source": "RET-03",
+      "answer": "發現商品瑕疵，請保留照片與訂單編號，交由人工客服審核，系統不會直接核准退款。",
+      "source": "RET-03",
+      "query": "收到瑕疵商品需要準備什麼？",
+      "score": 0.3982,
+      "pass": true
+    },
+    {
+      "id": "Q04",
+      "question": "第一次退貨的運費誰付？",
+      "expected_source": "RET-04",
+      "answer": "一般商品首次退貨由商店負擔運費，同一訂單再次退貨需交由人工報價。",
+      "source": "RET-04",
+      "query": "第一次退貨的運費誰付？",
+      "score": 0.4956,
+      "pass": true
+    },
+    {
+      "id": "Q05",
+      "question": "刷卡買的東西退掉了，錢何時退刷回來？",
+      "expected_source": "PAY-01",
+      "answer": "查無適用條款，請轉人工。",
+      "source": null,
+      "query": "刷卡買的東西退掉了，錢何時退刷回來？",
+      "pass": false
+    },
+    {
+      "id": "Q06",
+      "question": "哪裡可以查退款進度？",
+      "expected_source": "PAY-02",
+      "answer": "請至會員中心的退貨紀錄查看退款進度。若顯示審核中，請等候人工通知。",
+      "source": "PAY-02",
+      "query": "哪裡可以查退款進度？",
+      "score": 0.5367,
+      "pass": true
+    },
+    {
+      "id": "Q07",
+      "question": "現貨商品付款後多久出貨？",
+      "expected_source": "SHP-01",
+      "answer": "現貨商品在付款完成後 2 個工作天內出貨，預購商品依商品頁標示。",
+      "source": "SHP-01",
+      "query": "現貨商品付款後多久出貨？",
+      "score": 0.4793,
+      "pass": true
+    },
+    {
+      "id": "Q08",
+      "question": "已經出貨，還能更改配送地址嗎？",
+      "expected_source": "SHP-02",
+      "answer": "訂單尚未出貨時，可聯絡客服更改配送地址。已出貨的訂單無法直接修改，請轉人工協助。",
+      "source": "SHP-02",
+      "query": "已經出貨，還能更改配送地址嗎？",
+      "score": 0.6816,
+      "pass": true
+    },
+    {
+      "id": "Q09",
+      "question": "訂單已出貨，想取消該怎麼辦？",
+      "expected_source": "ORD-01",
+      "answer": "未出貨的訂單可在會員中心申請取消，已出貨的訂單請等簽收後再申請退貨。",
+      "source": "ORD-01",
+      "query": "訂單已出貨，想取消該怎麼辦？",
+      "score": 0.5199,
+      "pass": true
+    },
+    {
+      "id": "Q10",
+      "question": "電子發票不見了，要去哪裡補寄？",
+      "expected_source": "INV-01",
+      "answer": "電子發票可在會員中心的發票管理頁申請補寄，系統會寄到原登記信箱。",
+      "source": "INV-01",
+      "query": "電子發票不見了，要去哪裡補寄？",
+      "score": 0.6789,
+      "pass": true
+    }
+  ]
+}

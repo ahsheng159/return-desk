@@ -1,0 +1,20 @@
+name: return-desk
+services:
+  app:
+    build:
+      context: .
+    init: true
+    ports:
+      - "127.0.0.1:${RETURN_DESK_PORT:-8502}:8501"
+    environment:
+      OLLAMA_HOST: "${RETURN_DESK_OLLAMA:-http://host.docker.internal:11434}"
+      RETURNDESK_DB: /app/runtime/returns.sqlite3
+    volumes:
+      - tickets:/app/runtime
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  tickets:

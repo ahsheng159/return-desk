@@ -1,0 +1,16 @@
+{
+  "question": "請查詢訂單 A1003 的配送狀態。",
+  "model": "qwen2.5:3b",
+  "status": "denied",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_order",
+      "via": "MCP",
+      "order_id": "A1003",
+      "result": "拒絕或查無資料",
+      "seconds": 2.62
+    }
+  ],
+  "answer": "查無可存取的訂單。"
+}

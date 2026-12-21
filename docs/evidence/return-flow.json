@@ -1,0 +1,43 @@
+{
+  "test": "Streamlit AppTest with live Ollama, MCP, Chroma and isolated SQLite",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "get_order",
+      "via": "MCP",
+      "order_id": "A1001",
+      "result": "已簽收",
+      "seconds": 2.13
+    },
+    {
+      "step": 2,
+      "tool": "search_policy",
+      "via": "Chroma",
+      "topic": "期限",
+      "result": "RET-01",
+      "seconds": 1.38
+    },
+    {
+      "step": 3,
+      "tool": "search_policy",
+      "via": "Chroma",
+      "topic": "條件",
+      "result": "RET-02",
+      "seconds": 0.64
+    }
+  ],
+  "counts": {
+    "before_confirmation": 0,
+    "after_cancel": 0,
+    "after_confirmation": 1,
+    "after_duplicate": 1
+  },
+  "sample_ticket": {
+    "ticket": "RT-7109C9F2",
+    "order_id": "A1001",
+    "reason": "尺寸不合",
+    "created": 1797838517,
+    "status": "待人工審核"
+  },
+  "ticket_visible_in_history": true
+}

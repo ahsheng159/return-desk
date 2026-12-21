@@ -1,0 +1,25 @@
+{
+  "checked_utc": "2026-12-21T07:59:09.551809+00:00",
+  "compose": "5.8.1",
+  "docker_engine": "29.10.2",
+  "web_url": "http://127.0.0.1:8502",
+  "health": 200,
+  "unit_tests": "passed",
+  "model_in_compose": false,
+  "live": {
+    "planner": "qwen2.5:3b",
+    "mcp": true,
+    "chroma": [
+      9,
+      10
+    ],
+    "streamlit": true,
+    "ticket_counts": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "history": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "question": "訂單 A1001 可以退貨嗎？",
+  "model": "qwen2.5:3b",
+  "status": "ok",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_order",
+      "via": "MCP",
+      "order_id": "A1001",
+      "result": "已簽收",
+      "seconds": 2.58
+    },
+    {
+      "step": 2,
+      "tool": "search_policy",
+      "via": "Chroma",
+      "topic": "期限",
+      "result": "RET-01",
+      "seconds": 2.1
+    },
+    {
+      "step": 3,
+      "tool": "search_policy",
+      "via": "Chroma",
+      "topic": "條件",
+      "result": "RET-02",
+      "seconds": 1.12
+    }
+  ],
+  "answer": "訂單 A1001 目前為簽收第 3 天。\n仍在 14 天申請期限內。請確認商品未使用，且配件與包裝完整。\n目前僅提供查詢，未送出退貨申請。\n[RET-01] 一般商品可在簽收後 14 天內提出退貨申請，簽收日算第 1 天，仍須符合商品狀態規定。\n[RET-02] 一般商品退貨須未使用，且配件與包裝完整。若已使用或缺件，請轉人工審核。"
+}

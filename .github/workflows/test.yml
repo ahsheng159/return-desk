@@ -1,0 +1,28 @@
+name: ReturnDesk tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check both Compose configurations
+        run: |
+          docker compose config --quiet
+          docker compose -f compose.yaml -f compose.model.yaml config --quiet
+      - name: Build and start ReturnDesk
+        run: docker compose up --build --wait --wait-timeout 150
+      - name: Verify the web service
+        run: curl --fail --max-time 10 http://127.0.0.1:8502/_stcore/health
+      - name: Run unit tests in the app container
+        run: docker compose exec -T app python -m unittest discover -v
+      - name: Test MCP, Chroma and the approval flow with a simulated planner
+        run: docker compose exec -T app python verify_stack.py
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs --tail 100 app
+      - name: Stop CI services
+        if: always()
+        run: docker compose down
