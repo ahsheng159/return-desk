@@ -9,8 +9,8 @@
 | S1 · 12 分 | A1001 以 3 步完成查詢，包含 1 次 MCP 查單與 2 次 Chroma 檢索。摘要階段 0 筆，確認後 1 筆。A1003 在查單後停止。 | [等待確認](evidence/01-review.png) · [待人工審核](evidence/02-ticket.png) · [拒絕存取](evidence/03-access.png) |
 | S2 · 8 分 | 相同 10 題逐一核對來源 ID 和必要片語。退貨回答同時列出 RET-01、RET-02。 | [題庫](../eval/cases.json) · [逐題結果](evidence/after.json) |
 | S3 · 8 分 | Q05 的「退刷」原先未命中。人工調整查詢規則後，Q05 命中 PAY-01，固定題庫由 9/10 提升至 10/10。 | [重測畫面](evidence/04-eval.png) · [失敗原因及限制](EVAL.md) |
-| S4 · 8 分 | Docker 版 8502 網站可查單。本機以真實模型、測試決策器分別驗證確認流程。GitHub Actions 尚待執行。 | [早期容器驗收](evidence/docker-check.json) · [新版主機驗收](evidence/local-check.json) · [CI 設定](../.github/workflows/test.yml) |
-| S5 · 4 分 | 已有啟動、架構、評分對照、權限、風險與留存說明。另須補齊實際成員資料。 | [README](../README.md) · [治理](GOVERNANCE.md) · [AI 使用](AI_USAGE.md) · [分工](../CONTRIBUTIONS.md) |
+| S4 · 8 分 | Docker 版 8502 網站可查單。本機測過真實 Qwen。首次推送 14e3061 的 GitHub Actions 已通過，雲端使用模擬決策器。 | [容器驗收](evidence/docker-check.json) · [主機驗收](evidence/local-check.json) · [CI 成功紀錄](https://github.com/ahsheng159/return-desk/actions/runs/50769325829) · [步驟摘要](evidence/github-actions-1.json) |
+| S5 · 4 分 | 已有啟動、架構、評分對照、權限、風險、留存說明和個人分工。 | [README](../README.md) · [治理](GOVERNANCE.md) · [AI 使用](AI_USAGE.md) · [分工](../CONTRIBUTIONS.md) |
 | S6 · 10 分 | 已在隔離的示範模式完成退貨申請。正式發表和問答仍須由組員完成。 | [十分鐘腳本與問答](DEMO.md) |
 
 四張截圖取自本機 Docker 網站的同一輪示範。第一、二張為同一筆 A1001，工單編號由系統產生，每次測試可能不同。第四張使用「現場重測 10 題」。10/10 只代表這批政策檢索題，不代表所有客服問題都能答對。
@@ -19,7 +19,7 @@
 
 1. **確認作者。** 在 [分工表](../CONTRIBUTIONS.md) 填入實際成員姓名或課程接受的識別名稱，以及每人負責內容。Git 提交作者可用開發者名稱和 GitHub 提供的隱私信箱。不要在專案放密碼、權杖或私人通訊資料。
 2. **確認內容。** 在專案根目錄執行下方唯讀檢查。首次提交前，檔案會列為新增。確認想保留的檔案都已納入，且沒有本機資料庫、虛擬環境或金鑰。
-3. **取得 GitHub 測試紀錄。** 確定帳號、儲存庫和可見性後再推送。開啟 Actions 中的 ReturnDesk tests，確認建置、網站健康檢查、單元測試、整合流程均通過。在 README 的 S4 補上執行紀錄連結。最後一次文件更新後也須確認對應提交通過。
+3. **核對 GitHub 測試紀錄。** 首次推送已通過並列入 README 的 S4。最後一次更新後，到 [ReturnDesk tests](https://github.com/ahsheng159/return-desk/actions/workflows/test.yml) 核對該次提交的建置、網站健康檢查、單元測試和整合測試均通過。
 4. **完成發表。** 現場版依腳本練習 10 分鐘示範及 3 分鐘問答。線上版把可觀看的說明影片連結放入 README 的 S6。確認老師能開啟。
 5. **鎖定評分版本。** 確認最後提交包含所有證據、工作目錄乾淨且測試通過，再建立並推送 `v1.0`。如果已有同名標籤先核對，不覆寫。核對該標籤指向的提交與通過 CI 的提交相同。從 GitHub 切到 `v1.0`，逐一打開 README 的證據連結。
 6. **繳交。** 於 2027/01/10（日）23:59 前，繳交老師可讀取的 GitHub repo 網址。電腦上的 127.0.0.1 網址只能在該機使用。

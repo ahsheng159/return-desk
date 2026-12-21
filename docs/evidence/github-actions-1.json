@@ -1,0 +1,112 @@
+{
+  "name": "ReturnDesk tests",
+  "html_url": "https://github.com/ahsheng159/return-desk/actions/runs/50769325829",
+  "run_number": 1,
+  "run_attempt": 1,
+  "event": "push",
+  "head_branch": "main",
+  "head_sha": "14e3061dd2071b64a22fcf86926bab62e876f294",
+  "status": "completed",
+  "conclusion": "success",
+  "run_started_at": "2026-12-21T09:23:49Z",
+  "updated_at": "2026-12-21T09:25:41Z",
+  "job": {
+    "name": "test",
+    "html_url": "https://github.com/ahsheng159/return-desk/actions/runs/50769325829/job/156667807333",
+    "started_at": "2026-12-21T09:23:56Z",
+    "completed_at": "2026-12-21T09:25:40Z",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-21T09:23:56Z",
+        "completed_at": "2026-12-21T09:23:57Z"
+      },
+      {
+        "name": "Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-21T09:23:57Z",
+        "completed_at": "2026-12-21T09:23:57Z"
+      },
+      {
+        "name": "Check both Compose configurations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-21T09:23:57Z",
+        "completed_at": "2026-12-21T09:24:01Z"
+      },
+      {
+        "name": "Build and start ReturnDesk",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-21T09:24:01Z",
+        "completed_at": "2026-12-21T09:25:30Z"
+      },
+      {
+        "name": "Verify the web service",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-21T09:25:30Z",
+        "completed_at": "2026-12-21T09:25:30Z"
+      },
+      {
+        "name": "Run unit tests in the app container",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-21T09:25:30Z",
+        "completed_at": "2026-12-21T09:25:33Z"
+      },
+      {
+        "name": "Test MCP, Chroma and the approval flow with a simulated planner",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-21T09:25:33Z",
+        "completed_at": "2026-12-21T09:25:38Z"
+      },
+      {
+        "name": "Show logs on failure",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8,
+        "started_at": "2026-12-21T09:25:38Z",
+        "completed_at": "2026-12-21T09:25:38Z"
+      },
+      {
+        "name": "Stop CI services",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-21T09:25:38Z",
+        "completed_at": "2026-12-21T09:25:38Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-21T09:25:38Z",
+        "completed_at": "2026-12-21T09:25:39Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-21T09:25:39Z",
+        "completed_at": "2026-12-21T09:25:39Z"
+      }
+    ]
+  },
+  "source": "https://api.github.com/repos/ahsheng159/return-desk/actions/runs/50769325829",
+  "jobs_source": "https://api.github.com/repos/ahsheng159/return-desk/actions/runs/50769325829/jobs"
+}

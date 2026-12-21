@@ -26,8 +26,8 @@ Docker 映像內的程式不會隨本機檔案自動更新。若此前已建置�
 | S1 Agent 與工具（12 分） | [六步上限](agent.py)、[自建 MCP](order_server.py)、[兩種工具的呼叫紀錄](docs/evidence/agent-A1001.json)、[人工確認與防重](docs/evidence/return-flow.json)、[越權攔截畫面](docs/evidence/03-access.png) |
 | S2 RAG 與評估（8 分） | [向量檢索](faq.py)、[固定題庫](eval/cases.json)、[逐題答案與引用](docs/evidence/after.json)、[RET-01 和 RET-02 引用畫面](docs/evidence/01-review.png) |
 | S3 一次自我改進（8 分） | [Q05 原因與規則](docs/EVAL.md)、[改進前 9/10](docs/evidence/before.json)、[改進後 10/10](docs/evidence/after.json)、[同題現場重測畫面](docs/evidence/04-eval.png) |
-| S4 容器化與 CI（8 分） | [Compose](compose.yaml)、[Docker 驗收](docs/evidence/docker-check.json)、[本機重測](docs/evidence/local-check.json)、[Actions 設定](.github/workflows/test.yml)。尚無 GitHub 執行紀錄。 |
-| S5 文件（4 分） | 本頁的啟動指令與架構圖、[治理說明](docs/GOVERNANCE.md)、[AI 使用說明](docs/AI_USAGE.md)、[開發指引](AGENTS.md)、[分工草稿](CONTRIBUTIONS.md) |
+| S4 容器化與 CI（8 分） | [Compose](compose.yaml)、[Docker 驗收](docs/evidence/docker-check.json)、[本機重測](docs/evidence/local-check.json)、[Actions 設定](.github/workflows/test.yml)、[第 1 次 CI 通過](https://github.com/ahsheng159/return-desk/actions/runs/50769325829)、[步驟紀錄](docs/evidence/github-actions-1.json) |
+| S5 文件（4 分） | 本頁的啟動指令與架構圖、[治理說明](docs/GOVERNANCE.md)、[AI 使用說明](docs/AI_USAGE.md)、[開發指引](AGENTS.md)、[個人分工](CONTRIBUTIONS.md) |
 | S6 發表（10 分） | [十分鐘示範與問答](docs/DEMO.md)、[確認前](docs/evidence/01-review.png)、[確認後](docs/evidence/02-ticket.png)。實際發表或錄影待完成。 |
 
 本次未申報 Multi-Agent、任務中斷續跑、K8s、Grafana／Langfuse 或安全掃描與紅隊測試加分。SQLite 保存工單，並未實作 Agent 中斷續跑。各項驗收範圍及交件前待辦見[交件檢查表](docs/RELEASE.md)。
@@ -66,7 +66,7 @@ Windows 上已有 Python 虛擬環境時，可直接執行 [驗收程式](verify
 - 可在沒有 Docker 的環境執行 `python verify_stack.py --live`，只測應用程式。開發環境須先完成下方安裝。
 - [GitHub Actions](.github/workflows/test.yml) 設定在推送、PR 或手動觸發後建置 [容器](Dockerfile)，檢查 HTTP 服務並在容器內執行測試。CI 的 [整合測試](verify_stack.py) 以固定的工具選擇替代模型決策，仍實際執行 MCP、Chroma、Streamlit 和 SQLite。CI 不需要私人金鑰或下載模型。
 
-交件前保留本機啟動畫面、成功的驗收報告，以及最後提交對應的 GitHub Actions 綠燈與執行連結。尚未上傳時不會有雲端執行紀錄。
+首次推送的 [14e3061](https://github.com/ahsheng159/return-desk/commit/14e3061dd2071b64a22fcf86926bab62e876f294) 已通過 [ReturnDesk tests #1](https://github.com/ahsheng159/return-desk/actions/runs/50769325829)。兩份 Compose 設定、容器建置與啟動、HTTP 健康檢查、單元測試及模擬決策器整合測試均成功。可查看[本次執行摘要](docs/evidence/github-actions-1.json)，或從[所有測試紀錄](https://github.com/ahsheng159/return-desk/actions/workflows/test.yml)核對其他提交。
 
 ## 系統架構
 
